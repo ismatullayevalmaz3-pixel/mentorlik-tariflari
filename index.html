@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentorlik Tariflari — Ubaydullayeva Sevinch</title>
+  <style>
+    
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #e0e7ff;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --card-bg: #ffffff;
+      --soft-gray: #f8fafc;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark);
+      background-color: #cbd5e1;
+      padding: 24px 12px 48px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Orqa fon rasmi */
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background-image: url("5278_3.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px) brightness(0.88);
+      transform: scale(1.03);
+      z-index: -2;
+    }
+
+    .bg-tint {
+      position: fixed;
+      inset: 0;
+      background: rgba(241, 245, 249, 0.35);
+      z-index: -1;
+    }
+
+    /* Asosiy oq sahifa kartochkasi */
+    .page-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 28px 22px 36px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Yuqori qism: chekkada 1-dumaloq profil rasmi */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .mini-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .main-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    /* Qizil qiyshiq lenta */
+    .ribbon {
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .lead-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #1f2937;
+      margin-bottom: 14px;
+    }
+
+    .intro-text {
+      font-size: 0.97rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .intro-text strong {
+      color: var(--text-dark);
+    }
+
+    /* Bo'lim sarlavhalari */
+    .sec-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Muallif bloki (2-dumaloq rasm shu yerda) */
+    .author-card {
+      background: var(--soft-gray);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2.5px solid var(--primary);
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }.author-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .author-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .author-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* Tarif kartochkalari */
+    .tariff-card {
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      background: #ffffff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tariff-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .tariff-card.standard {
+      background: #f0f7ff;
+      border-color: #93c5fd;
+    }
+
+    .tariff-card.individual {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .tariff-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tariff-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .tariff-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .tariff-card.individual .tariff-tag {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tariff-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #15803d;
+      margin-bottom: 10px;
+    }
+
+    .tariff-price span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tariff-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .tariff-list li {
+      font-size: 0.95rem;
+      color: #374151;
+      line-height: 1.55;
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .tariff-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .order-btn:hover {
+      background: #1e40af;
+    }
+
+    .tariff-card.individual .order-btn {
+      background: #15803d;
+    }
+
+    .tariff-card.individual .order-btn:hover {
+      background: #166534;
+    }
+
+    /* Qo'shimcha xizmatlar qutisi */
+    .extra-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-top: 8px;
+    }
+
+    .extra-box h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #991b1b;
+      margin-bottom: 12px;
+    }
+
+    .extra-item {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid #fee2e2;
+    }
+
+    .extra-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .extra-item p {
+      font-size: 0.95rem;
+      color: #1f2937;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .extra-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .extra-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    .small-order-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Sahifadagi To'lov kartasi bloki */
+    .direct-payment-card {
+      background: var(--soft-gray);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-top: 8px;
+    } .direct-payment-card .lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .direct-payment-card .owner {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .direct-payment-card .num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .direct-payment-card .copy-inline-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Pastki eslatma */
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Buyurtma Modal oynasi */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .modal-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 16px;
+    }
+
+    .payment-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .payment-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .card-owner {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .card-num {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .paid-confirm-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .paid-confirm-btn:hover {
+      background: #15803d;
+    }
+
+    .tg-step {
+      display: none;
+      margin-top: 16px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .tg-step.visible {
+      display: block;
+    }
+
+    .tg-step p {
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .tg-btn {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Orqa fon rasmi -->
+  <div class="bg-photo" id="bgPhoto"></div>
+  <div class="bg-tint"></div>
+
+  <!-- Yashirin rasm tanlash inputlari (dumaloq ustiga bosilganda ishlaydi) -->
+  <input type="file" id="pickImg1" accept="image/*" style="display:none" onchange="loadCircleImg(event, 'img1', true)" />
+  <input type="file" id="pickImg2" accept="image/*" style="display:none" onchange="loadCircleImg(event, 'img2', false)" />
+
+  <div class="page-sheet">
+    <!-- 1-dumaloq rasm (yuqori chekkada) -->
+    <div class="top-bar">
+      <span class="badge">Mentorlik xizmati</span>
+      <div class="mini-avatar" title="Rasmni o'zgartirish uchun bosing" onclick="document.getElementById('pickImg1').click()">
+        <img id="img1" src="5278_3.jpg" alt="" />
+      </div>
+    </div>
+
+    <h1 class="main-title">MENTORLIK TARIFLARI 📌</h1>
+
+    <div class="ribbon">
+      🔥 Hujjatlarni 0 dan tayyorlash va tekshirish!
+    </div>
+
+    <div class="lead-heading">
+      O‘qituvchilik va hujjat topshirish jarayonida professional yordam
+    </div>
+
+    <p class="intro-text">
+      <strong>Kim uchun:</strong> Hujjatlarini xatosiz tayyorlamoqchi, tushuntirish va tekshiruv orqali ishonchli natijaga erishmoqchi bo‘lganlar uchun.
+    </p>
+    <p class="intro-text">
+      <strong>Maqsad:</strong> Kerakli saytlar, hujjatlar tartibi va har bir bosqichni bosqichma-bosqich tushuntirib, ideal holatga keltirib berish.
+    </p>
+
+    <!-- 2-dumaloq rasm (Mentor bo'limida) -->
+    <div class="sec-title">👩‍🏫 Mentor</div>
+    <div class="author-card">
+      <div class="author-avatar-wrap" title="Rasmni o'zgartirish uchun bosing" onclick="document.getElementById('pickImg2').click()">
+        <img id="img2" src="5279_3.jpg" alt="" />
+      </div>
+      <div>
+        <h3>UBAYDULLAYEVA SEVINCH</h3>
+        <p>Hujjatlar bilan ishlash, tushuntirish va individual mentorlik bo‘yicha yo‘lboshchi.</p>
+      </div>
+    </div>
+
+    <!-- Tariflar -->
+    <div class="sec-title">💰 Mentorlik tariflari</div>
+
+    <!-- Ekonom -->
+    <div class="tariff-card">
+      <div class="tariff-top">
+        <span class="tariff-name">Ekonom</span>
+        <span class="tariff-tag">Boshlang‘ich</span>
+      </div>
+      <div class="tariff-price">289.000 <span>UZS</span></div>
+      <ul class="tariff-list">
+        <li>Hujjatlar 2 marta tushuntiriladi</li>
+        <li>2 marta tekshirib beriladi</li>
+        <li>Haftada 1 marotaba aloqa</li>
+      </ul>
+      <button class="order-btn" onclick="openOrder('Ekonom tarifi', '289.000 UZS')">
+        Buyurtma berish
+      </button>
+    </div>
+
+    <!-- Standart -->
+    <div class="tariff-card standard">
+      <div class="tariff-top">
+        <span class="tariff-name">Standart</span>
+        <span class="tariff-tag">Ommabop</span>
+      </div>
+      <div class="tariff-price">389.000 <span>UZS</span></div>
+      <ul class="tariff-list">
+        <li>Hujjatlar 5 marta tushuntiriladi</li>
+        <li>5 marta tekshiriladi</li>
+        <li>Saytlar tashlab beriladi</li>
+        <li>Haftada 3 marta aloqa</li>
+      </ul>
+      <button class="order-btn" onclick="openOrder('Standart tarifi', '389.000 UZS')">
+        Buyurtma berish
+      </button>
+    </div>
+
+    <!-- Individual -->
+    <div class="tariff-card individual">
+      <div class="tariff-top">
+        <span class="tariff-name">Individual ⭐</span>
+        <span class="tariff-tag">To‘liq nazorat</span>
+      </div>
+      <div class="tariff-price">489.000 <span>UZS</span></div>
+      <ul class="tariff-list">
+        <li>Doimiy tushuntirish va tekshirib berish</li>
+        <li>Saytlar va kerakli hujjatlarga yordam</li>
+        <li>Doimiy aloqa</li>
+      </ul>
+      <button class="order-btn" onclick="openOrder('Individual tarifi', '489.000 UZS')">
+        Buyurtma berish
+      </button>
+    </div>
+  <!-- Qo'shimcha xizmatlar -->
+    <div class="sec-title">📄 Qo‘shimcha xizmatlar</div>
+    <div class="extra-box">
+      <h4>Qo‘shimcha tushuntirish shart emas — faqat hujjat tekshirish kerak bo‘lsa:</h4>
+
+      <div class="extra-item">
+        <p>Hujjat tekshirish kerak bo‘lsa — <strong>2 marta tekshirish</strong></p>
+        <div class="extra-bottom">
+          <span class="extra-price">88.000 UZS</span>
+          <button class="small-order-btn" onclick="openOrder('2 marta hujjat tekshirish', '88.000 UZS')">
+            Buyurtma berish
+          </button>
+        </div>
+      </div>
+
+      <div class="extra-item">
+        <p><strong>Ideal bo‘lguncha tekshirish</strong></p>
+        <div class="extra-bottom">
+          <span class="extra-price">188.000 UZS</span>
+          <button class="small-order-btn" onclick="openOrder('Ideal bo‘lguncha tekshirish', '188.000 UZS')">
+            Buyurtma berish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Karta raqami bloki -->
+    <div class="sec-title">💳 To‘lov</div>
+    <div class="direct-payment-card">
+      <div class="lbl">To‘lov uchun karta</div>
+      <div class="owner">UBAYDULLAYEVA SEVINCH</div>
+      <div class="num">5614 6818 1964 8324</div>
+      <button class="copy-inline-btn" id="inlineCopyBtn" onclick="copyInlineCard()">
+        Karta raqamini nusxalash 📋
+      </button>
+    </div>
+
+    <div class="footer-note">
+      © 2026 UBAYDULLAYEVA SEVINCH — Mentorlik xizmati<br />
+      Tarifni tanlab buyurtma bering va to‘lovdan so‘ng Telegram orqali bog‘laning.
+    </div>
+  </div>
+
+  <!-- Buyurtma va To'lov oynasi -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeOrder()">✕</button>
+      <div class="modal-badge">To‘lov uchun karta</div>
+      <div class="modal-title" id="modalPlanName">Tarif nomi</div>
+      <div class="modal-price" id="modalPlanPrice">0 UZS</div>
+
+      <div class="payment-box">
+        <div class="payment-label">Karta egasi</div>
+        <div class="card-owner">UBAYDULLAYEVA SEVINCH</div>
+        <div class="payment-label">Karta raqami</div>
+        <div class="card-num">5614 6818 1964 8324</div>
+        <button class="copy-btn" id="copyBtn" onclick="copyCard()">
+          Karta raqamini nusxalash 📋
+        </button>
+      </div>
+
+      <button class="paid-confirm-btn" onclick="confirmPayment()">
+      To‘lov qildim ✅
+      </button>
+
+      <div class="tg-step" id="tgStep">
+        <p>To‘lagandan so‘ng chekni skrinshot qilib Telegram akkauntiga yuboring:</p>
+        <a href="https://t.me/Seva_0607" target="_blank" class="tg-btn">
+          ✈️ @Seva_0607 ga yozish  
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadCircleImg(event, imgId, updateBg) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById(imgId).src = url;
+      if (updateBg) {
+        document.getElementById("bgPhoto").style.backgroundImage = url('${url}');
+      }
+    }
+
+    function openOrder(name, price) {
+      document.getElementById("modalPlanName").textContent = name;
+      document.getElementById("modalPlanPrice").textContent = price;
+      document.getElementById("tgStep").classList.remove("visible");
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeOrder() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function copyCard() {
+      navigator.clipboard.writeText("5614681819648324").then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Nusxalandi ✅";
+        setTimeout(() => {
+          btn.textContent = "Karta raqamini nusxalash 📋";
+        }, 2000);
+      });
+    }
+ function copyInlineCard() {
+      navigator.clipboard.writeText("5614681819648324").then(() => {
+        const btn = document.getElementById("inlineCopyBtn");
+        btn.textContent = "Nusxalandi ✅";
+        setTimeout(() => {
+          btn.textContent = "Karta raqamini nusxalash 📋";
+        }, 2000);
+      });
+    }
+    
+    function confirmPayment() {
+      document.getElementById("tgStep").classList.add("visible");
+    }
+  </script>
+</body>
+</html>
